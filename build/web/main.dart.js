@@ -30424,7 +30424,7 @@ aNy(a,b,c){var s=null
 return c.a(A.aZa(a,b,s,s,s,s))},
 M0(){var s=A.aHC("")
 if(s.length!==0)return s
-return"http://localhost:5000"},
+return"https://brewly-backend.vercel.app/"},
 aWn(a,b){var s,r=A.aHC("")
 if(r.length!==0)return A.aLK(r)
 s=A.aHC(a==null?"":a)
