@@ -427,7 +427,7 @@ class ApiService {
         headers: _headers(token: token),
         body: jsonEncode({
           'status': status,
-          'payment_method': ?paymentMethod,
+          'payment_method': paymentMethod,
         }),
       ),
     );

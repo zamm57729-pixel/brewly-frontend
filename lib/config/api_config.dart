@@ -24,7 +24,7 @@ class ApiConfig {
 
     // Flutter Web menggunakan backend Vercel
     if (kIsWeb) {
-      return 'https://brewly-backend.vercel.app/';
+      return 'https://brewly-backend.vercel.app';
     }
 
     if (defaultTargetPlatform == TargetPlatform.android) {
