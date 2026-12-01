@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 /// Urutan penentuan [baseUrl]:
 /// 1. `--dart-define=API_BASE_URL=...` (paling diutamakan)
 /// 2. Android -> [ipKomputer] bila diisi (HP fisik), jika kosong 10.0.2.2 (emulator)
-/// 3. Flutter Web -> backend Vercel
+/// 3. Flutter Web -> backend lokal saat debug, backend Vercel saat build rilis
 /// 4. Platform lain -> localhost
 class ApiConfig {
   /// Nilai dari `flutter run/build --dart-define=API_BASE_URL=...`.
@@ -22,9 +22,13 @@ class ApiConfig {
     final dariEnv = _rapikan(_baseUrlDariEnv);
     if (dariEnv.isNotEmpty) return dariEnv;
 
-    // Flutter Web menggunakan backend Vercel
+    // `flutter run -d chrome` memakai backend lokal, supaya login/register
+    // langsung jalan dengan database di komputer sendiri. Build rilis
+    // (deploy) tetap memakai backend Vercel.
     if (kIsWeb) {
-      return 'https://brewly-backend.vercel.app';
+      return kDebugMode
+          ? 'http://localhost:5000'
+          : 'https://brewly-backend.vercel.app';
     }
 
     if (defaultTargetPlatform == TargetPlatform.android) {
